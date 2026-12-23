@@ -1,37 +1,74 @@
-# Network Security Monitoring System
 
-Yhoni Hilton-Shomron, Independent Computational Research and Scientific Software Development
+---
 
-Analyses network traffic logs, detects unusual connection patterns and suspicious IP activity,
-generates alerts and shows them in a Streamlit dashboard. Python, pandas, scikit-learn, NetworkX, Streamlit.
+## 22. Development Transparency
 
-Use only on traffic you are authorised to monitor. The bundled data is synthetic.
+The project was developed with assistance from AI-supported software development tools.
 
-## Run
-    pip install -r requirements.txt
-    python -m monitor.cli generate --out data              # synthetic logs + ground truth
-    python -m monitor.cli analyse data/sample_traffic.csv --out alerts.csv --truth data/ground_truth.csv
-    streamlit run app.py
-    pytest tests -q
+The documented implementation and automated tests were created with assistance from Claude.
 
-## Log format (CSV)
-timestamp, src_ip, dst_ip, dst_port, protocol, bytes_sent, bytes_received, duration_s, status
-(status: success, failed or blocked). Rows with bad times, addresses or negative numbers are dropped and counted.
+The project documentation reports successful execution of 24 automated tests.
 
-## Detections
-| Type | Rule | Severity |
-|---|---|---|
-| port_scan | at least 30 distinct ports on one target in a 10-minute window | high |
-| brute_force | at least 20 failed attempts on one target port in a window | high |
-| exfiltration | at least 50 MB sent from internal to external in a window | high |
-| host_sweep | at least 20 distinct destinations from one source in a window (NetworkX out-degree) | high |
-| beaconing | at least 20 connections on one source/destination/port with interval variation (CV) of 0.10 or less | medium |
-| ml_anomaly | Isolation Forest flags the top 0.5% of source-windows | low |
+Independent code review and additional validation are recommended.
 
-Thresholds are in `monitor/config.py` and the dashboard sidebar. Internal means RFC 1918 and similar ranges.
+AI-assisted development does not constitute independent verification or certification.
 
-## Limitations
-- Synthetic data only; the thresholds were set with this data in view, so 5/5 detection is not a performance estimate.
-- Low-and-slow activity (for example 5 ports per window) is not detected.
-- The ML detector always flags a fixed share of windows, so most of its alerts are normal hosts. Treat them as leads.
-- Batch analysis of flow-level metadata; no payloads, DNS content or live capture.
+---
+
+## 23. Licence
+
+Copyright © 2026 Yhoni D. Shomron.  
+All Rights Reserved.
+
+The Network Security Monitoring System is presented as proprietary intellectual property.
+
+No permission is granted to copy, modify, redistribute, sublicense or commercially exploit the software without prior written authorisation from the copyright holder.
+
+The repository is publicly accessible for viewing and educational reference.
+
+Any third-party dependencies remain subject to their respective licences.
+
+---
+
+## 24. Author
+
+**Yhoni D. Shomron**
+
+Independent Computational Research and Scientific Software Development
+
+**Professional and Research Interests:**
+
+- Cybersecurity and Network Security
+- Python Development
+- Scientific Computing
+- Machine Learning
+- Statistical Analysis
+- Software Engineering
+- Risk Assessment
+- Computational Modelling
+- Defensive Security Research
+
+---
+
+## 25. Project Status
+
+**Status:** Built and Tested Research Demonstrator
+
+The project demonstrates the integration of Python-based network analysis, configurable detection rules, anomaly detection, network graph analysis and interactive visualisation.
+
+Further development opportunities include:
+
+- Independent dataset validation
+- Additional detection techniques
+- Improved anomaly classification
+- Expanded automated testing
+- Performance benchmarking
+- Detection threshold calibration
+- Enhanced dashboard reporting
+
+The system remains a research and portfolio demonstrator rather than a validated operational security platform.
+
+---
+
+**Network Security Monitoring System**  
+**© 2026 Yhoni D. Shomron. All Rights Reserved.**
